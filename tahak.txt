@@ -1,0 +1,65 @@
+=============================================================
+📖 POZNÁMKY: WEBOVÝ PROJEKT (Rodokmeň a História Košíc)
+=============================================================
+
+--- 1. INŠTALÁCIA NÁSTROJOV ---
+V príkazovom riadku (Terminal / CMD) zadaj:
+pip install mkdocs mkdocs-material
+
+(Ak by pip nefungoval, použi tento príkaz):
+python -m pip install mkdocs mkdocs-material
+
+
+--- 2. VYTVORENIE A SPUSTENIE WEBU ---
+Vytvorenie novej zložky s projektom:
+mkdocs new moj-web
+cd moj-web
+
+Spustenie webu na počítači (lokálny náhľad):
+mkdocs serve
+(Web sa ti zobrazí v prehliadači na adrese: http://127.0.0.1:8000/)
+
+Poznámka: Počas úprav musí toto čierne okno (terminál) zostať bežať. 
+Zastavíš ho stlačením Ctrl + C.
+
+
+--- 3. NASTAVENIE WEBU (mkdocs.yml) ---
+Súbor mkdocs.yml slúži na nastavenie farieb, menu a rozšírení. 
+Jeho obsah by mal vyzerať takto:
+
+site_name: Moja Kronika a Projekty
+theme:
+  name: material
+  features:
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Úvod: index.md
+  - Rodina a Korene:
+    - Rodinná kronika: kronika.md
+    - Rodokmeň: rodokmen.md
+  - História Košíc: kosice.md
+  - Python Lab: python-projekty.md
+
+
+--- 4. PRÁCA S OBSAHOM (Markdown) ---
+
+[ VKLADANIE FOTOGRAFIÍ ]
+1. Vytvor zložku "obrazky" vnútri zložky "docs" (cesta: docs/obrazky/).
+2. Vlož do nej fotku (napríklad stare-kosice.jpg).
+3. Do textu v .md súbore napíš:
+![Popis fotky pre nevidiacich](obrazky/stare-kosice.jpg)
+
+[ VKLADANIE PYTHON KÓDU ]
+Použi tri spätné apostrofy (na slovenskej klávesnici pravý Alt + 7) 
+a za ne pridaj slovo python:
+
+```python
+def pozdrav():
+    print("Ahoj Košice a rodina!")
+
+pozdrav()

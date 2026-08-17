@@ -1,0 +1,31 @@
+site_name: Moja Kronika a Projekty
+theme:
+  name: material
+  palette:
+    # Svetlý režim
+    - scheme: default
+      primary: teal
+      toggle:
+        icon: material/brightness-7
+        name: Prepnúť na tmavý režim
+    # Tmavý režim
+    - scheme: slate
+      primary: teal
+      toggle:
+        icon: material/brightness-4
+        name: Prepnúť na svetlý režim
+
+  features:
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Úvod: index.md
+  - Rodina a Korene:
+    - Rodinná kronika: kronika.md
+    - Rodokmeň: rodokmen.md
+  - História Košíc: kosice.md
+  - Python Lab: python-projekty.md
